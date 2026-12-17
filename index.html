@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#20160f"><title>DARTS WOOD · Adventure</title>
+<style>
+:root{--bg:#21170f;--panel:#3a281b;--panel2:#2b1d13;--gold:#e4bd76;--ink:#f7ebd3;--muted:#c0a783;--line:#80603b;--accent:#d4a35c}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 0,var(--panel) 0,var(--bg) 62%,#100c09 100%);min-height:100vh;transition:background .35s}
+body[data-world="1"]{--bg:#21170f;--panel:#49321f;--panel2:#2b1d13;--gold:#e4bd76;--line:#80603b;--accent:#d4a35c}
+body[data-world="2"]{--bg:#14221b;--panel:#294332;--panel2:#1d3025;--gold:#b9d39b;--line:#587b5c;--accent:#91b879}
+body[data-world="3"]{--bg:#1b1728;--panel:#3a2c4c;--panel2:#281e37;--gold:#d1b3f0;--line:#8066a1;--accent:#ad8ad4}
+body[data-world="4"]{--bg:#17232d;--panel:#294454;--panel2:#1b303e;--gold:#a9d9e8;--line:#56849a;--accent:#75b5ce}
+body[data-world="5"]{--bg:#2b1b10;--panel:#59331c;--panel2:#392213;--gold:#ffd08a;--line:#a46b32;--accent:#e49b45}
+body[data-world="6"]{--bg:#241b2a;--panel:#493047;--panel2:#322137;--gold:#f0b8d7;--line:#986184;--accent:#d58ab8}
+body[data-world="7"]{--bg:#17251d;--panel:#304b36;--panel2:#203426;--gold:#c5d99a;--line:#718d53;--accent:#a9c66c}
+body[data-world="8"]{--bg:#2a1717;--panel:#512a27;--panel2:#371c1b;--gold:#f0b18a;--line:#98574a;--accent:#dc8063}
+body[data-world="9"]{--bg:#17232b;--panel:#29434c;--panel2:#1d3038;--gold:#a9e0d9;--line:#568b86;--accent:#79c1b8}
+body[data-world="10"]{--bg:#211a2c;--panel:#40304f;--panel2:#2d213a;--gold:#d8c0f2;--line:#856da5;--accent:#b39ad8}
+body[data-world="11"]{--bg:#2a2012;--panel:#59451f;--panel2:#392b16;--gold:#f5d78b;--line:#9e813c;--accent:#d7b85b}
+body[data-world="12"]{--bg:#171717;--panel:#38312a;--panel2:#25211d;--gold:#f4d38b;--line:#b18b4d;--accent:#f0c66c}
+button{font:inherit;color:inherit;cursor:pointer}.app{max-width:760px;margin:auto;padding:16px 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 15px;border-bottom:1px solid var(--line);gap:10px}
+.brand{font-size:21px;font-weight:bold;letter-spacing:1px;color:var(--gold)}.brand small{display:block;font:10px Arial,sans-serif;letter-spacing:2px;color:var(--muted);margin-top:3px}
+.header-right{font:11px Arial,sans-serif;color:var(--muted);text-align:right}
+.hero{padding:26px 20px;text-align:center;margin:18px 0;background:linear-gradient(145deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 30px #0005,inset 0 1px #ffffff18}
+.eyebrow{font:700 10px Arial,sans-serif;letter-spacing:3px;color:var(--gold)}
+h1{font-size:clamp(34px,9vw,54px);line-height:1;margin:10px 0;color:var(--gold);text-shadow:0 3px #0007}
+.hero p{color:var(--muted);font:13px/1.6 Arial,sans-serif;max-width:430px;margin:0 auto 18px}
+.btn{border:1px solid var(--gold);border-radius:11px;padding:13px 18px;background:linear-gradient(135deg,var(--gold),var(--accent));color:#21170f;font:bold 14px Arial,sans-serif;width:100%;box-shadow:0 4px 12px #0004}
+.btn.secondary{background:var(--panel2);color:var(--ink);border-color:var(--line);box-shadow:none}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stat,.panel{background:linear-gradient(145deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:13px}
+.stat{text-align:center;padding:11px 4px}.stat b{display:block;color:var(--gold);font-size:22px}.stat span{font:9px Arial,sans-serif;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.panel{padding:15px;margin:13px 0}.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+h2{font-size:20px;color:var(--gold);margin:0}.muted{font:12px Arial,sans-serif;color:var(--muted)}
+.progress{height:8px;border-radius:20px;background:#100c09;overflow:hidden;border:1px solid var(--line);margin:10px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--gold))}
+.hidden{display:none!important}
+.world-intro{padding:15px;border-radius:12px;background:#0002;border:1px solid var(--line);margin-bottom:14px}
+.world-intro strong{font-size:18px;color:var(--gold)}.world-intro p{font:12px/1.5 Arial,sans-serif;color:var(--muted);margin:5px 0 0}
+.path-wrap{position:relative;padding:12px 0 20px;overflow:hidden}
+.path-line{position:absolute;top:15px;bottom:15px;left:50%;width:4px;transform:translateX(-50%);background:repeating-linear-gradient(to bottom,var(--accent) 0 12px,transparent 12px 22px);opacity:.65;border-radius:5px}
+.path-node{position:relative;display:flex;width:48%;margin:0 0 13px;z-index:1}
+.path-node:nth-child(odd){margin-left:52%;justify-content:flex-start}.path-node:nth-child(even){margin-right:52%;justify-content:flex-end}
+.node-btn{width:100%;min-height:66px;background:linear-gradient(145deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:12px;padding:9px 10px;text-align:center;box-shadow:0 4px 10px #0004}
+.node-btn b{display:block;font-size:19px;color:var(--gold)}.node-btn span{display:block;font:10px Arial,sans-serif;color:var(--muted);margin-top:3px}
+.node-btn.done{border-color:#9bb77c;background:linear-gradient(145deg,#34432b,#202c1c)}.node-btn.done b{color:#c6e29e}
+.node-btn.current{outline:2px solid var(--gold);box-shadow:0 0 15px var(--accent)}
+.node-btn.locked{opacity:.34;filter:grayscale(.7)}
+.challenge{font-size:19px;line-height:1.45;margin:12px 0;color:#fff0d0}
+.tag{font:10px Arial,sans-serif;letter-spacing:1px;color:var(--gold);border:1px solid var(--line);padding:5px 9px;border-radius:30px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.world-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.world-card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;text-align:left;padding:11px}
+.world-card b{display:block;color:var(--gold);font-size:13px}.world-card span{font:10px Arial,sans-serif;color:var(--muted)}
+.back{width:auto;padding:9px 12px;margin:0 0 10px}
+footer{text-align:center;color:var(--muted);font:10px Arial,sans-serif;margin:20px 0}
+@media(min-width:560px){.path-node{width:42%}.path-node:nth-child(odd){margin-left:58%}.path-node:nth-child(even){margin-right:58%}.world-list{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body data-world="1"><main class="app">
+<header><div class="brand">🎯 DARTS WOOD<small>THE ROAD TO 180</small></div><div class="header-right" id="headerProgress">0 / 600 LEVELS<br>DEIN ABENTEUER</div></header>
+
+<section id="home">
+ <div class="hero"><div class="eyebrow">DEIN DARTS-TRAININGSABENTEUER</div><h1>THE ROAD<br>TO 180</h1><p>600 Herausforderungen. 12 Welten. Ein Weg zur Darts-Legende. Schärfe dein Aim und erobere Level für Level.</p><button class="btn" id="adventureBtn">⚔ ADVENTURE STARTEN</button></div>
+ <div class="stats"><div class="stat"><b id="homeDone">0</b><span>Level geschafft</span></div><div class="stat"><b id="homePct">0%</b><span>Fortschritt</span></div><div class="stat"><b id="homeWorld">1/12</b><span>Aktuelle Welt</span></div></div>
+ <div class="panel"><div class="section-head"><h2>Dein Abenteuer</h2><span class="muted">600 Level</span></div><div class="progress"><div class="bar" id="homeBar"></div></div><div class="muted" id="homeText">Deine Reise beginnt im Wald der Lehrlinge.</div></div>
+ <div class="panel"><div class="section-head"><h2>Die Welten</h2><span class="muted">12 Kapitel</span></div><div class="world-list" id="worldList"></div></div>
+</section>
+
+<section id="adventure" class="hidden">
+ <button class="btn secondary back" id="homeBtn">← Menü</button>
+ <div class="panel">
+  <div class="section-head"><h2 id="worldTitle">Welt 1 · Dart-Lehrling</h2><span class="tag" id="worldBadge">WELT 1/12</span></div>
+  <div class="world-intro"><strong id="worldMood">🌲 Der Lehrlingswald</strong><p id="worldDesc">Lerne die Grundlagen und finde dein Ziel.</p></div>
+  <div class="progress"><div class="bar" id="worldBar"></div></div><div class="muted" id="worldProgress">0 von 50 Leveln geschafft</div>
+ </div>
+ <div class="panel">
+  <div class="section-head"><h2>Dein Levelpfad</h2><span class="muted" id="levelRange">1–50</span></div>
+  <div class="path-wrap"><div class="path-line"></div><div id="path" ></div></div>
+ </div>
+ <div class="panel" id="taskPanel">
+  <div class="section-head"><h2 id="taskTitle">Level 1</h2><span class="tag" id="taskStatus">START</span></div>
+  <div class="muted" id="taskWorld">Welt 1 · Dart-Lehrling</div>
+  <p class="challenge" id="challenge">Triff die 20 einmal.</p>
+  <div class="muted" id="taskHint">Trainiere die Aufgabe mit deinen Darts und bestätige anschließend deinen Erfolg.</div>
+  <div class="actions" style="margin-top:14px"><button class="btn" id="completeBtn">✓ Geschafft</button><button class="btn secondary" id="nextBtn">Nächstes Level →</button></div>
+  <div class="muted" id="feedback" style="margin-top:10px" aria-live="polite"></div>
+ </div>
+</section>
+<footer>Dein Weg. Dein Wurf. Deine Legende. · DARTS WOOD</footer></main>
+<script>
+const worlds=[
+["Dart-Lehrling","🌲 Der Lehrlingswald","Lerne die Grundlagen, finde dein Ziel und sammle Sicherheit."],
+["Die Zielsuche","🏕️ Der grüne Pfad","Jede Zahl zählt. Trainiere Kontrolle und Genauigkeit."],
+["Double Forest","🌳 Der Doppelwald","Die schmalen Doppelfelder warten auf ruhige Hände."],
+["Triple Mountain","⛰️ Die Dreifach-Berge","Hoch hinaus: Zeit für präzise Triple-Treffer."],
+["The 180 Club","🔥 Die Schmiede der Scores","Baue große Aufnahmen und knacke deine Bestmarken."],
+["Checkout Castle","🏰 Das Checkout-Schloss","Finde den Weg zum Finish und mach sicher aus."],
+["Around the Clock","🧭 Die Zeitreise","Erkunde das ganze Board Schritt für Schritt."],
+["The Pressure Zone","🌋 Das Tal des Drucks","Bleib cool, wenn es darauf ankommt."],
+["Bullseye Valley","🎯 Das Bullseye-Tal","Das Zentrum ruft. Triff ins Schwarze."],
+["The Master Path","✨ Der Pfad der Meister","Verbinde deine Fähigkeiten in anspruchsvollen Aufgaben."],
+["Legends Arena","⚔️ Die Legenden-Arena","Beweise, dass du bereit für die großen Prüfungen bist."],
+["The 180 Kingdom","👑 Das Königreich der 180","Die letzte Welt. Deine Meisterreise wartet."]
+];
+const basics=[
+n=>`Triff mit deinen nächsten 3 Darts mindestens ${30+Math.floor(n/12)*5} Punkte.`,
+n=>`Triff die ${[5,10,20,19,18,17,16,15][n%8]} mindestens zweimal in einer Aufnahme.`,
+n=>`Triff mindestens einmal ein Triple-Feld deiner Wahl.`,
+n=>`Triff ein Doppelfeld deiner Wahl. Wiederhole den Treffer ein zweites Mal.`,
+n=>`Erziele mit 3 Darts genau ${[26,41,45,60,81,85,100,121][n%8]} Punkte.`,
+n=>`Triff das große Single-Feld der ${n%20+1} mindestens einmal.`,
+n=>`Triff das äußere Bull oder das Bullseye.`,
+n=>`Schaffe ${2+n%3} Treffer in derselben Zahl – Single, Double oder Triple zählen.`,
+n=>`Wirf 3 Darts und bleibe insgesamt unter ${45+n%6*10} Punkten.`,
+n=>`Triff nacheinander zwei verschiedene Zahlen auf dem Board.`
+];
+const signature=[
+["Triff die 20 einmal.","Triff 3 Singles im großen Zahlenfeld.","Erziele 20 oder mehr Punkte mit 3 Darts."],
+["Triff die 19 und danach die 18.","Sammle mindestens 60 Punkte in einer Aufnahme.","Triff drei verschiedene Zahlen."],
+["Triff ein Double deiner Wahl.","Triff zweimal ein Double – beliebige Zahlen.","Versuche D20 und D10."],
+["Triff ein Triple deiner Wahl.","Triff T20 oder T19.","Sammle zwei Triple-Treffer."],
+["Erziele 100+ Punkte in einer Aufnahme.","Schaffe zwei Aufnahmen mit 80+ Punkten.","Jage deine persönliche Bestleistung."],
+["Checke 20 (D10).","Checke 32 (D16).","Wähle ein Finish bis 40 und checke es."],
+["Triff die Zahlen 1 bis 5 der Reihe nach.","Triff drei aufeinanderfolgende Zahlen.","Schließe eine Runde von 1 bis 10 ab."],
+["Triff ein Double mit dem letzten Dart.","Erziele 60+ Punkte unter Zeitdruck.","Drei Darts, drei bewusste Ziele."],
+["Triff das äußere Bull.","Triff das Bullseye.","Triff Bull und danach ein Single deiner Wahl."],
+["Kombiniere Single und Double in einer Aufnahme.","Erziele 85+ Punkte mit drei Darts.","Triff zwei unterschiedliche Triple-Felder."],
+["Checke 40 oder weniger.","Triff T20 und anschließend D20.","Erziele zweimal hintereinander 80+."],
+["Erziele 120+ Punkte in einer Aufnahme.","Triff zweimal das Bullseye.","Wähle dein persönliches Meisterstück und schaffe es."]
+];
+let data={done:[],current:1};try{data={...data,...JSON.parse(localStorage.getItem("dartsWood600")||"{}")}}catch(e){}
+const $=id=>document.getElementById(id),worldOf=n=>Math.floor((n-1)/50),unlocked=n=>n===1||data.done.includes(n-1);
+function task(n){let w=worldOf(n),i=(n-1)%50;if(i<3)return signature[w][i];return basics[(n*17+Math.floor(n/7)*11)%basics.length](n)}
+function save(){localStorage.setItem("dartsWood600",JSON.stringify(data))}
+function showHome(){ $("home").classList.remove("hidden");$("adventure").classList.add("hidden");document.body.dataset.world=String(worldOf(data.current)+1);renderHome();window.scrollTo(0,0)}
+function showAdventure(){ $("home").classList.add("hidden");$("adventure").classList.remove("hidden");renderAdventure();window.scrollTo(0,0)}
+function renderHome(){let c=data.done.length,p=Math.round(c/600*100),w=worldOf(data.current);$("homeDone").textContent=c;$("homePct").textContent=p+"%";$("homeWorld").textContent=(w+1)+"/12";$("homeBar").style.width=p+"%";$("homeText").textContent=c===600?"Du hast alle 600 Level gemeistert – du bist eine Legende!":`Du bist in Welt ${w+1}: ${worlds[w][0]}. Noch ${600-c} Level bis zur Legende.`;$("headerProgress").innerHTML=`${c} / 600 LEVELS<br>DEIN ABENTEUER`;
+$("worldList").innerHTML=worlds.map((v,i)=>`<div class="world-card"><b>${v[1]}</b><span>${v[0]} · Level ${i*50+1}–${i*50+50}</span></div>`).join("")}
+function renderAdventure(){
+let n=data.current,w=worldOf(n),start=w*50+1,doneIn=data.done.filter(x=>worldOf(x)===w).length;
+document.body.dataset.world=String(w+1);$("worldTitle").textContent=`Welt ${w+1} · ${worlds[w][0]}`;$("worldBadge").textContent=`WELT ${w+1}/12`;$("worldMood").textContent=worlds[w][1];$("worldDesc").textContent=worlds[w][2];$("worldBar").style.width=doneIn*2+"%";$("worldProgress").textContent=`${doneIn} von 50 Leveln geschafft`;$("levelRange").textContent=`${start}–${start+49}`;
+$("path").innerHTML=Array.from({length:50},(_,i)=>{let l=start+i,d=data.done.includes(l),lock=!unlocked(l);return `<div class="path-node"><button class="node-btn ${d?'done':''} ${l===n?'current':''} ${lock?'locked':''}" data-level="${l}" ${lock?'disabled':''}><b>${d?'★':lock?'🔒':l}</b><span>${d?'GESCHAFFT':lock?'GESPERRT':l===n?'DU BIST HIER':'LEVEL'}</span></button></div>`}).join("");
+document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>{data.current=Number(b.dataset.level);renderAdventure();$("taskPanel").scrollIntoView({behavior:"smooth",block:"center"})});
+$("taskTitle").textContent=`Level ${n}`;$("taskWorld").textContent=`Welt ${w+1} · ${worlds[w][0]}`;$("challenge").textContent=task(n);let d=data.done.includes(n);$("taskStatus").textContent=d?"GESCHAFFT":n===1?"START":"HERAUSFORDERUNG";$("completeBtn").disabled=d;$("completeBtn").textContent=d?"✓ Bereits geschafft":"✓ Geschafft";$("nextBtn").disabled=n>=600||!unlocked(n+1);$("taskHint").textContent=d?"Stark! Dieses Level ist in deinem Trainingsbuch gespeichert.":"Wirf deine Darts und bestätige hier, wenn du die Aufgabe geschafft hast.";$("feedback").textContent=d?"Level geschafft – weiter geht's!":"Schaffe die Aufgabe, um das nächste Level freizuschalten.";save();renderHome()}
+$("adventureBtn").onclick=showAdventure;$("homeBtn").onclick=showHome;
+$("completeBtn").onclick=()=>{if(!data.done.includes(data.current)){data.done.push(data.current);data.done.sort((a,b)=>a-b);$("feedback").textContent="Ausgezeichnet! Das nächste Level ist freigeschaltet. ★";renderAdventure()}};
+$("nextBtn").onclick=()=>{if(data.current<600&&unlocked(data.current+1)){data.current++;renderAdventure();$("taskPanel").scrollIntoView({behavior:"smooth",block:"center"})}};
+renderHome();</script></body></html>
